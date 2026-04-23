@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obnoxian | Anarchy Management Hub</title>
+  <meta name="author" content="Sekhar">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee+Outline&family=Lacquer&family=Permanent+Marker&family=Rubik+Glitch&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050505;
+      --riot-pink: #ff00ff;
+      --acid-yellow: #ccff00;
+      --text: #ffffff;
+      --surface: #0d0d0d;
+      --border: #333;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Permanent Marker', cursive;
+      background-image: 
+        repeating-linear-gradient(45deg, rgba(255, 0, 255, 0.02) 0, rgba(255, 0, 255, 0.02) 1px, transparent 0, transparent 50%),
+        radial-gradient(circle at 0% 0%, rgba(204, 255, 0, 0.05) 0%, transparent 40%);
+      background-size: 10px 10px, 100% 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .glitch-overlay {
+      position: fixed; inset: 0;
+      background: rgba(255, 0, 255, 0.01);
+      mix-blend-mode: color-dodge;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    .wrap {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 0 40px;
+    }
+
+    header {
+      margin-bottom: 80px;
+      transform: rotate(-2deg);
+      background: var(--riot-pink);
+      display: inline-block;
+      padding: 10px 40px;
+    }
+
+    h1 {
+      font-family: 'Rubik Glitch', cursive;
+      font-size: 4rem;
+      color: #000;
+      text-transform: uppercase;
+      transition: 0.1s;
+    }
+    h1:hover {
+      text-shadow: 4px 0 var(--riot-pink), -4px 0 var(--acid-yellow);
+      transform: skewX(-5deg);
+    }
+
+    .riot-status {
+      font-family: 'Lacquer', cursive;
+      font-size: 1.2rem;
+      color: var(--acid-yellow);
+      margin-top: 10px;
+      letter-spacing: 2px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 30px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 4px solid var(--border);
+      padding: 40px;
+      position: relative;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.02) rotate(1deg);
+      border-color: var(--riot-pink);
+      box-shadow: 10px 10px 0 var(--acid-yellow);
+    }
+
+    h2 {
+      font-family: 'Bungee Outline', cursive;
+      font-size: 1.5rem;
+      margin-bottom: 30px;
+      color: var(--acid-yellow);
+    }
+
+    .riot-meter {
+      margin-top: 20px;
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 10px;
+      background: #000;
+      appearance: none;
+      outline: none;
+      margin-bottom: 25px;
+      border: 1px solid var(--riot-pink);
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      appearance: none;
+      width: 20px; height: 30px;
+      background: var(--riot-pink);
+      cursor: pointer;
+    }
+
+    .chaos-track {
+      height: 40px;
+      background: #111;
+      border: 2px dashed var(--acid-yellow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #progressBar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--riot-pink), var(--acid-yellow));
+      transition: 0.1s;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input[type=text], textarea {
+      background: #000;
+      border: 2px solid var(--border);
+      color: #fff;
+      padding: 15px;
+      font-family: 'Permanent Marker', cursive;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--acid-yellow);
+    }
+
+    button[type=submit] {
+      background: var(--acid-yellow);
+      color: #000;
+      border: none;
+      padding: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-family: 'Permanent Marker', cursive;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    #taskList {
+      list-style: none;
+      margin-top: 30px;
+    }
+
+    #taskList li {
+      padding: 15px;
+      background: rgba(255, 0, 255, 0.05);
+      border: 1px solid var(--riot-pink);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 1rem;
+    }
+
+    .rm-btn {
+      color: var(--riot-pink);
+      cursor: pointer;
+    }
+
+    #themeToggle {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: #444;
+      font-family: 'Permanent Marker', cursive;
+      font-size: 0.7rem;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="glitch-overlay"></div>
+  
+  <main class="wrap">
+    <header>
+      <h1>OBNOXIAN</h1>
+      <div class="riot-status">Anarchy Protocol Beta // Sector: F***ed // <span style="color: #fff; font-weight: 800;">CHAOS ARCHITECT: SEKHAR</span></div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Riot Saturation</h2>
+        <div class="riot-meter">
+          <input id="progressInput" type="range" min="0" max="100" value="35" />
+          <div class="chaos-track"><div id="progressBar" style="width: 35%;"></div></div>
+          <p style="margin-top: 25px; font-size: 1.2rem; color: var(--riot-pink);">CHAOS_LVL: <span id="progressLabel">35</span>%</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Uprising Objectives</h2>
+        <form id="taskForm">
+          <input id="taskInput" type="text" placeholder="Designate target..." required />
+          <button type="submit">Deploy Riot</button>
+        </form>
+        <ul id="taskList"></ul>
+      </section>
+
+      <section class="card" style="grid-column: span 2;">
+        <h2>Riot Shield Logs / Anarchy Buffer</h2>
+        <textarea id="notes" rows="6" placeholder="Documenting logistical anomalies and riot-sector deviations..."></textarea>
+      </section>
+    </div>
+
+    <div style="text-align: center; margin-top: 80px;">
+      <button id="themeToggle">Recalibrate Optics</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
